@@ -1,0 +1,34 @@
+using UnityEngine;
+
+public class RaycastInteractor : MonoBehaviour
+{
+    public Camera mainCamera;
+    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    void Start()
+    {
+        
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        if (Input.GetKeyDown(KeyCode.E))
+        {
+            // Create a raycast variable to store the hit information
+            RaycastHit hit;
+
+            // Perform the raycast
+            if (Physics.Raycast(transform.position, mainCamera.transform.forward, out hit))
+            {
+                if(hit.collider.TryGetComponent<BreakableBox>(out BreakableBox box)) 
+                {
+                    box.Break();
+                }
+                else if(hit.collider.TryGetComponent<Rigidbody>(out Rigidbody rb)) 
+                {
+                    rb.AddForce(mainCamera.transform.forward * 500f);
+                }
+            }
+        }
+    }
+}
