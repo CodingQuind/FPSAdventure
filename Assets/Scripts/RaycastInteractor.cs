@@ -18,7 +18,7 @@ public class RaycastInteractor : MonoBehaviour
             RaycastHit hit;
 
             // Perform the raycast
-            if (Physics.Raycast(transform.position, mainCamera.transform.forward, out hit))
+            if (Physics.Raycast(mainCamera.transform.position, mainCamera.transform.forward, out hit))
             {
                 if(hit.collider.TryGetComponent<BreakableBox>(out BreakableBox box)) 
                 {

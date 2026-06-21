@@ -2380,10 +2380,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 2806226806330891273, guid: 449747d3190ebb84781ba515eae77fea, type: 3}
-      propertyPath: projectile
-      value: 
-      objectReference: {fileID: 1555406975527050818, guid: 0d5833d5b09e05047b58f9926146724a, type: 3}
     - target: {fileID: 7631704206327793555, guid: 449747d3190ebb84781ba515eae77fea, type: 3}
       propertyPath: m_Name
       value: Player
@@ -2401,10 +2397,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 433892534308040956, guid: 8d9ebb04e67300e42836c6b8815613f3, type: 3}
-      propertyPath: 'm_Materials.Array.data[0]'
-      value: 
-      objectReference: {fileID: 2100000, guid: f8c6f8ca1dd376b488fb95e61a720349, type: 2}
     - target: {fileID: 3893354537969260738, guid: 8d9ebb04e67300e42836c6b8815613f3, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0.6970276

@@ -2,15 +2,35 @@ using UnityEngine;
 
 public class PlayerStats : MonoBehaviour
 {
-    private static float curHealth = 100;
-    private static float curMana = 100;
-    private static float maxHealth = 100;
-    private static float maxMana = 100;
+    [SerializeField]
+    private float curHealth = 100, curMana = 100, maxHealth = 100, maxMana = 100;
+    public GameObject DeadPrefab;
+    [SerializeField]
+    private GameObject uiManager;
+    public bool AI = true;
+
+    void Start()
+    {
+        if (!AI)
+        {
+        uiManager.GetComponent<UIManager>().SetHealth(curHealth / maxHealth);
+        uiManager.GetComponent<UIManager>().SetMana(curMana / maxMana);
+        }
+    }
+
+    void Update()
+    {
+        if (!AI)
+        {
+        uiManager.GetComponent<UIManager>().SetHealth(curHealth / maxHealth);
+        uiManager.GetComponent<UIManager>().SetMana(curMana / maxMana);
+        }
+    }
 
     public void TakeDamage(float damage)
     {
         var tempHealth = curHealth - damage;
-        curHealth = tempHealth < 0 ? 0 : tempHealth;
+        if (tempHealth <= 0) KillPlayer();
         curHealth = tempHealth > maxHealth ? maxHealth : tempHealth;
     }
 
@@ -35,6 +55,28 @@ public class PlayerStats : MonoBehaviour
     public float GetMana()
     {
         return curMana;
+    }
+    public float GetManaNormalized()
+    {
+        return curMana/maxMana;
+    }
+
+    public float GetHealth()
+    {
+        return curHealth; 
+    }
+    public float GetHealthNormalized()
+    {
+        return curHealth/maxHealth;
+    }
+
+    private void KillPlayer()
+    {
+        var knockbackForce = 5f;
+        GameObject deadAsset = Instantiate(DeadPrefab, transform.position, transform.rotation);
+        deadAsset.GetComponent<Rigidbody>().AddForce(transform.forward * knockbackForce, ForceMode.Impulse);
+        Destroy(deadAsset, 5f);
+        Destroy(gameObject);
     }
 
 }

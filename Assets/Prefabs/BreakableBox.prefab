@@ -186,3 +186,4 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BreakableBox
   brokenBoxPrefab: {fileID: 1532600194895287561, guid: 967a46fb4f582254c876d419c50f1167, type: 3}
+  rewardObject: {fileID: 0}
