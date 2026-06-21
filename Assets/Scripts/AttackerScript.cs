@@ -6,7 +6,7 @@ public class AttackerScript : MonoBehaviour
 {
     private float playerDistance;
     [SerializeField]
-    private float attackRange = 2f, speed = 5f;
+    private float attackRange = 2f;
     private GameObject player;
     [SerializeField]
     private float attackRate = 5f, attackTimer = 0f, damage = 5f;

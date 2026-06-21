@@ -106,7 +106,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectileBehavior
   lifeTime: 3
-  projectileSpeed: 100
+  projectileSpeed: 50
+  projectileDamage: 25
 --- !u!135 &821125642868982818
 SphereCollider:
   m_ObjectHideFlags: 0

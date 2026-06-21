@@ -160,7 +160,6 @@ GameObject:
   - component: {fileID: 6742961705576449045}
   - component: {fileID: 5317416020470917570}
   - component: {fileID: 6668786010731998435}
-  - component: {fileID: 6310514051260546513}
   - component: {fileID: 7566089862463811091}
   - component: {fileID: 5949612871865449108}
   m_Layer: 6
@@ -228,8 +227,9 @@ MonoBehaviour:
   curMana: 500
   maxHealth: 100
   maxMana: 500
+  gold: 50
   DeadPrefab: {fileID: 4825468251495601958, guid: 5bc6059d812777f4cbe4f608c47885a9, type: 3}
-  uiManager: {fileID: 0}
+  ui: {fileID: 0}
   AI: 0
 --- !u!114 &6742961705576449045
 MonoBehaviour:
@@ -243,13 +243,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a961effc92e14504ea5ab785e983cdcc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
-  characterController: {fileID: 3576838730969103987}
   mainCamera: {fileID: 6945025941141694357}
   playerStats: {fileID: 1570285155460071238}
   projectile: {fileID: 1555406975527050818, guid: 0d5833d5b09e05047b58f9926146724a, type: 3}
+  projectileLaunchRef: {fileID: 0}
   speed: 5
   manaCost: 5
   attackTime: 1
+  damage: 25
 --- !u!114 &5317416020470917570
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -292,23 +293,6 @@ MonoBehaviour:
   CinemachineCameraTarget: {fileID: 6945025941141694359}
   TopClamp: 90
   BottomClamp: -90
---- !u!114 &6310514051260546513
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6775343764226068198}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 909d917d73a63f940ac158d02e936645, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  pushLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  canPush: 0
-  strength: 1.1
 --- !u!114 &7566089862463811091
 MonoBehaviour:
   m_ObjectHideFlags: 0

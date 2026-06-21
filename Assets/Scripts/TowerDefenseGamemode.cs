@@ -4,9 +4,13 @@ using UnityEngine;
 
 public class TowerDefenseGamemode : MonoBehaviour
 {
+    public enum Difficulty
+    {
+        Easy,
+        Medium,
+        Hard
+    }
     public static TowerDefenseGamemode Instance { get; private set; }
-    public int Lives { get; private set; } = 20;
-    public int Resources { get; private set; } = 100;
     public float gameLength = 500f;
     public int waves = 0;
     public GameObject player;
@@ -17,7 +21,8 @@ public class TowerDefenseGamemode : MonoBehaviour
     private int currentWave = 0;
     private float timer = 0f;
     private float waveLength;
-    private List<GameObject> spawnedEnemies = new List<GameObject>();
+    private bool started = false;
+    [SerializeField] private Difficulty difficulty = Difficulty.Medium;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -25,35 +30,82 @@ public class TowerDefenseGamemode : MonoBehaviour
         
     }
 
+    public void StartGame()
+    {
+        Instance = this;
+        started = true;
+    }
+
     // Update is called once per frame
     void Update()
     {
-        if (Time.time > gameLength) 
+        if (started)
         {
-            // End game
+            if (Time.time > gameLength) 
+            {
+                // End game
+            }
+            if(timer > gracePeriod && currentWave == 0)
+            {
+                SpawnWave();
+                timer = 0f;
+            }
+            if (timer > waveLength && currentWave < waves)
+            {
+                SpawnWave();
+                timer = 0f;
+            }
+            timer+= Time.deltaTime;
         }
-        if(timer > gracePeriod && currentWave == 0)
-        {
-            SpawnWave();
-            timer = 0f;
-        }
-        if (timer > waveLength && currentWave < waves)
-        {
-            SpawnWave();
-            timer = 0f;
-        }
-        timer+= Time.deltaTime;
     }
 
     private void SpawnWave()
     {
         currentWave++;
-        for (int i = 0; i < Random.Range(2, 4); i++)
+        int spawnCount;
+        int modifier;
+        switch (difficulty) 
+        {
+            case Difficulty.Easy:      
+                modifier = 1;
+                break;
+            case Difficulty.Medium:
+                modifier = 5;
+                break;
+            case Difficulty.Hard:
+                modifier = 10;
+                break;
+            default:
+                modifier = 1;
+                break;
+        }
+        spawnCount = (Random.Range(1, 4) + currentWave) * modifier;
+        for (int i = 0; i < spawnCount; i++)
         {
             var spawnPoint = spawnPoints[Random.Range(0, spawnPoints.Count)];
-            var newEnemy = Instantiate(enemy, spawnPoint.transform.position, spawnPoint.transform.rotation);
-            spawnedEnemies.Add(newEnemy);
+            Instantiate(enemy, spawnPoint.transform.position, spawnPoint.transform.rotation);
         }
-        Debug.Log("Wave " + currentWave + " spawned with " + spawnedEnemies.Count + " enemies.");
+        Debug.Log("Wave " + currentWave + " spawned with " + spawnCount + " enemies.");
+    }
+
+    public GameObject GetPlayer()
+    {
+        return player;
+    }
+
+    public void SetDifficulty(int difficultyIndex)
+    {
+        switch (difficultyIndex)
+        {
+            case 0:
+                difficulty = Difficulty.Easy;
+                break;
+            case 1:
+                difficulty = Difficulty.Medium;
+                break;
+            case 2:
+                difficulty = Difficulty.Hard;
+                break;
+        }
     }
 }

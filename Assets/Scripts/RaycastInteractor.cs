@@ -20,11 +20,16 @@ public class RaycastInteractor : MonoBehaviour
             // Perform the raycast
             if (Physics.Raycast(mainCamera.transform.position, mainCamera.transform.forward, out hit))
             {
-                if(hit.collider.TryGetComponent<BreakableBox>(out BreakableBox box)) 
+                var hitObject = hit.collider.gameObject;
+                if (hitObject.TryGetComponent<BreakableBox>(out BreakableBox box)) 
                 {
                     box.Break();
                 }
-                else if(hit.collider.TryGetComponent<Rigidbody>(out Rigidbody rb)) 
+                else if (hitObject.CompareTag("Collectible"))
+                {
+                    hitObject.GetComponent<CollectibleBehavior>().Collect();
+                }
+                else if(hitObject.TryGetComponent<Rigidbody>(out Rigidbody rb)) 
                 {
                     rb.AddForce(mainCamera.transform.forward * 500f);
                 }

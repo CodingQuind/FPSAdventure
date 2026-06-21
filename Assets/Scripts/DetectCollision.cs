@@ -2,9 +2,13 @@ using UnityEngine;
 
 public class DetectCollision : MonoBehaviour
 {
+    private GameObject other;
     private void OnCollisionEnter(Collision collision)
     {
-        Debug.Log("Entered Collision Area");
+        if (collision.gameObject.CompareTag("collectible"))
+        {
+            other = collision.gameObject;
+        }
     }
 
     private void OnCollisionStay(Collision collision)
