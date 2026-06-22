@@ -10,7 +10,7 @@ public class PlayerController : MonoBehaviour
     [SerializeField]
     private GameObject projectile, projectileLaunchRef;
     [SerializeField]
-    private float manaCost = 5.0f, attackTime = 1f, damage = 25f;
+    private float manaCost = 5.0f, attackTime = 1f, baseDamage = 25f;
     private float cooldown = 0f;
     private bool attackEnabled = false;
 
@@ -45,9 +45,17 @@ public class PlayerController : MonoBehaviour
             if (didConsume) 
             {
                 GameObject projObj = Instantiate(projectile, projectileLaunchRef.transform.position, mainCamera.transform.rotation);
-                projObj.GetComponent<ProjectileBehavior>().projectileDamage = damage;
+                var settings = projObj.GetComponent<ProjectileBehavior>();
+                settings.projectileDamage = CalculateDamage();
+                settings.SetOwner(this.gameObject);
+                settings.Launch();
                 cooldown = attackTime;
             }
         }
+    }
+
+    private float CalculateDamage()
+    {
+        return playerStats.GetDamageModifier() * baseDamage;
     }
 }

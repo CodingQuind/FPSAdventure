@@ -8,6 +8,7 @@ TagManager:
   - CinemachineTarget
   - Collectible
   - HUD
+  - Building
   layers:
   - Default
   - TransparentFX

@@ -5,10 +5,12 @@ using UnityEngine.UI;
 
 public class UIManager : MonoBehaviour
 {
-    [SerializeField] private Image healthFill;
-    [SerializeField] private Image manaFill;
-    [SerializeField] private float smoothTime = 0.15f;
-    [SerializeField] private TMP_Text goldCountText;
+    [SerializeField] 
+    private Image healthFill, manaFill, xpFill;
+    [SerializeField] 
+    private float smoothTime = 0.15f;
+    [SerializeField] 
+    private TMP_Text goldCountText, waveText, waveTimeText, levelText;
 
     private float healthVelocity;
     private float manaVelocity;
@@ -26,6 +28,13 @@ public class UIManager : MonoBehaviour
             StartCoroutine(AnimateFill(manaFill, normalized));
         }
     }
+    public void SetXp(float normalized)
+    {
+        if (this.gameObject.active)
+        {
+            StartCoroutine(AnimateFill(xpFill, normalized));
+        }
+    }
 
     public void SetGold(int gold)
     {
@@ -34,7 +43,25 @@ public class UIManager : MonoBehaviour
             goldCountText.text = gold.ToString() + " Gold";
         }
     }
-    
+
+    public void SetWave(int wave, float waveTimer)
+    {
+        if (this.gameObject.active)
+        {
+            waveText.text = "Wave " + wave;
+            waveTimeText.text = $"{Mathf.Ceil(waveTimer)}s until next wave";
+        }
+    }
+
+    public void SetLevelText(int level)
+    {
+        if (this.gameObject.active)
+        {
+            levelText.text = "Level " + level;
+        }
+    }
+
+
 
     private System.Collections.IEnumerator AnimateFill(Image img, float target)
     {

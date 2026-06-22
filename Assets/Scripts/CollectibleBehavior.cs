@@ -1,10 +1,12 @@
+using NUnit.Framework.Constraints;
 using UnityEngine;
 
 public class CollectibleBehavior : MonoBehaviour
 {
     [SerializeField]
-    private int value = 50;
+    private int baseValue = 50;
     private GameObject player;
+    private GameObject gm;
     public enum CollectibleTypes
     {
         Health,
@@ -18,6 +20,7 @@ public class CollectibleBehavior : MonoBehaviour
     void Start()
     {
         player = GameObject.FindGameObjectWithTag("Player");
+        gm = GameObject.FindGameObjectWithTag("GameController");
     }
 
     // Update is called once per frame
@@ -30,16 +33,20 @@ public class CollectibleBehavior : MonoBehaviour
     {
         if (collectibleType == CollectibleTypes.Health)
         {
-            player.GetComponent<PlayerStats>().TakeDamage(-value);
+            player.GetComponent<PlayerStats>().TakeDamage(-CalculateValue());
         }
         else if (collectibleType == CollectibleTypes.Mana)
         {
-            player.GetComponent<PlayerStats>().ConsumeMana(-value);
+            player.GetComponent<PlayerStats>().ConsumeMana(-CalculateValue());
         }
         else if (collectibleType == CollectibleTypes.Gold)
         {
-            player.GetComponent<PlayerStats>().AddGold(value);
+            player.GetComponent<PlayerStats>().GiveGold(CalculateValue());
         }
         Destroy(this.gameObject);
     }
+
+    private int CalculateValue() => baseValue
+            * (4 + player.GetComponent<PlayerStats>().GetLevel()
+            - (2 * ((int)gm.GetComponent<TowerDefenseGamemode>().GetDifficulty())));
 }

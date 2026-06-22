@@ -29,6 +29,10 @@ public class RaycastInteractor : MonoBehaviour
                 {
                     hitObject.GetComponent<CollectibleBehavior>().Collect();
                 }
+                else if (hitObject.CompareTag("Building"))
+                {
+                    hitObject.GetComponent<BuildingSpawnpoint>().ActivateSpawner();
+                }
                 else if(hitObject.TryGetComponent<Rigidbody>(out Rigidbody rb)) 
                 {
                     rb.AddForce(mainCamera.transform.forward * 500f);
