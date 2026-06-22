@@ -4,7 +4,7 @@ using UnityEngine.SceneManagement;
 public class PlayerStats : MonoBehaviour
 {
     [SerializeField]
-    private float curHealth = 100, curMana = 100, maxHealth = 100, maxMana = 100;
+    private float curHealth = 100, curMana = 100, maxHealth = 100, maxMana = 100, regenRate = 2f;
     [SerializeField]
     private int gold = 50, level = 1, xp = 0;
     public GameObject DeadPrefab;
@@ -40,6 +40,7 @@ public class PlayerStats : MonoBehaviour
             uiManager.SetGold(gold);
             uiManager.SetXp((float)xp / requiredXp);
             uiManager.SetLevelText(level);
+            RegenMana();
         }
     }
 
@@ -177,5 +178,13 @@ public class PlayerStats : MonoBehaviour
     }
 
     public int GetLevel() { return this.level; }
+
+    private void RegenMana()
+    {
+        if (curMana < maxMana)
+        {
+            curMana += Time.deltaTime * regenRate;
+        }
+    }
 
 }

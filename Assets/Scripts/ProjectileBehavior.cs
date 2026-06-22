@@ -17,11 +17,21 @@ public class ProjectileBehavior : MonoBehaviour
     [SerializeField]
     private GameObject target = null, owner = null;
     private bool launched = false;
+    [SerializeField]
+    private AudioClip explosionClip, startClip;
+    private AudioSource audioSource;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        AudioSource.PlayClipAtPoint(startClip, transform.position, 3f);
         rb = this.GetComponent<Rigidbody>();
         rb.AddForce(transform.forward * projectileSpeed, ForceMode.Impulse);
+    }
+
+    void Awake()
+    {
+        audioSource = this.GetComponent<AudioSource>();
     }
 
     private void Update()
@@ -54,6 +64,7 @@ public class ProjectileBehavior : MonoBehaviour
         particles.transform.parent = null;
         particles.Stop();
         Destroy(particles.gameObject, particles.main.duration + particles.main.startLifetime.constantMax);
+        Explode();
         Destroy(this.gameObject);
     }
 
@@ -73,4 +84,11 @@ public class ProjectileBehavior : MonoBehaviour
     }
 
     public void SetSpeed(int speed) { projectileSpeed = speed; }
+
+    private void Explode()
+    {
+        AudioSource.PlayClipAtPoint(explosionClip, transform.position);
+    }
 }
+
+    

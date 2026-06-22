@@ -74,10 +74,10 @@ public class TowerDefenseGamemode : MonoBehaviour
                 modifier = 1;
                 break;
             case Difficulty.Medium:
-                modifier = 2;
+                modifier = 3;
                 break;
             case Difficulty.Hard:
-                modifier = 4;
+                modifier = 5;
                 break;
             default:
                 modifier = 1;

@@ -113,6 +113,8 @@ MonoBehaviour:
   particles: {fileID: 8013742316024671226}
   target: {fileID: 0}
   owner: {fileID: 0}
+  explosionClip: {fileID: 8300000, guid: 0364b1f96ee61b54daf20d34793ee129, type: 3}
+  startClip: {fileID: 8300000, guid: 13a93b386f3db574885a66d4d590aa18, type: 3}
 --- !u!135 &821125642868982818
 SphereCollider:
   m_ObjectHideFlags: 0

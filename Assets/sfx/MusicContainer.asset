@@ -1,0 +1,60 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1233149941 &-6363167326805183135
+AudioContainerElement:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: openmindaudio-cinematic-action-epic-trailer-iron-vanguard-part-1-short-preview-488562_{-6363167326805183135}
+  m_AudioClip: {fileID: 8300000, guid: 84947c2eb04fd3f4693446cab1238552, type: 3}
+  m_Volume: 0
+  m_Enabled: 1
+--- !u!1233149941 &2696239717365364672
+AudioContainerElement:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: openmindaudio-cinematic-action-epic-trailer-inception-part-1-short-preview-488564_{2696239717365364672}
+  m_AudioClip: {fileID: 8300000, guid: 6dace321ded8ea241a4f16011cd076fc, type: 3}
+  m_Volume: 0
+  m_Enabled: 1
+--- !u!1233149941 &6157413242400962659
+AudioContainerElement:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: openmindaudio-cinematic-action-epic-trailer-iron-vanguard-part-2-short-preview-488563_{6157413242400962659}
+  m_AudioClip: {fileID: 8300000, guid: 6d9410fdc6c28fd4c8e61fcc89649700, type: 3}
+  m_Volume: 0
+  m_Enabled: 1
+--- !u!1307931743 &6418180475301049370
+AudioRandomContainer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: MusicContainer
+  m_Volume: 0
+  m_Pitch: 0
+  m_AutomaticTriggerTime: 0
+  m_LoopCount: 1
+  m_VolumeRandomizationRange: {x: 0, y: 0}
+  m_PitchRandomizationRange: {x: 0, y: 0}
+  m_AutomaticTriggerTimeRandomizationRange: {x: 0, y: 0}
+  m_LoopCountRandomizationRange: {x: 0, y: 0}
+  m_Elements:
+  - {fileID: -6363167326805183135}
+  - {fileID: 6157413242400962659}
+  - {fileID: 2696239717365364672}
+  m_AvoidRepeatingLast: 0
+  m_PlaybackMode: 0
+  m_TriggerMode: 1
+  m_AutomaticTriggerMode: 1
+  m_LoopMode: 0
+  m_VolumeRandomizationEnabled: 0
+  m_PitchRandomizationEnabled: 0
+  m_AutomaticTriggerTimeRandomizationEnabled: 0
+  m_LoopCountRandomizationEnabled: 0

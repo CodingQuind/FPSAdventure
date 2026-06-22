@@ -48,15 +48,15 @@ public class AttackerScript : MonoBehaviour
                 modifier = 1;
                 break;
             case Difficulty.Medium:
-                modifier = 2;
+                modifier = 5;
                 break;
             case Difficulty.Hard:
-                modifier = 5;
+                modifier = 8;
                 break;
         }
         damage = baseDamage * modifier;
         PlayerStats stats = gameObject.GetComponent<PlayerStats>();
-        stats.SetStats(baseHealth * modifier + (10 * gmSettings.GetWave()), 0 * modifier);
+        stats.SetStats((baseHealth + (5 * gmSettings.GetWave()) * modifier), 0 * modifier);
     }
 
     private void Move(Vector3 source, Vector3 dest)

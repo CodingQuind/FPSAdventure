@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 8440593845612688260}
   m_Layer: 0
   m_Name: Gamemode
-  m_TagString: Untagged
+  m_TagString: GameController
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -44,12 +44,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0d8a53b65aac46b479490eeaf62cd92c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TowerDefenseGamemode
-  gameLength: 500
+  gameLength: 195
   waves: 5
   player: {fileID: 0}
+  enemy: {fileID: 715603496959979652, guid: 258514c37683a49468a4d370b486e5c5, type: 3}
   spawnPoints:
   - {fileID: 0}
   - {fileID: 0}
-  enemy: {fileID: 715603496959979652, guid: 258514c37683a49468a4d370b486e5c5, type: 3}
-  gracePeriod: 5
+  - {fileID: 0}
+  gracePeriod: 10
   difficulty: 0
+  ui: {fileID: 0}
