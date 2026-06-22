@@ -74,16 +74,16 @@ public class TowerDefenseGamemode : MonoBehaviour
                 modifier = 1;
                 break;
             case Difficulty.Medium:
-                modifier = 5;
+                modifier = 2;
                 break;
             case Difficulty.Hard:
-                modifier = 10;
+                modifier = 4;
                 break;
             default:
                 modifier = 1;
                 break;
         }
-        spawnCount = (Random.Range(1, 4) + currentWave) * modifier;
+        spawnCount = (Random.Range(2, 5) + currentWave) * modifier;
         for (int i = 0; i < spawnCount; i++)
         {
             var spawnPoint = spawnPoints[Random.Range(0, spawnPoints.Count)];
@@ -120,7 +120,15 @@ public class TowerDefenseGamemode : MonoBehaviour
 
     public int GetWave() { return this.currentWave; }
 
-    public void SetGameLength(float length) { this.gameLength = length; }
+    public void SetGameLength(float length) 
+    { 
+        this.gameLength = length;
+        waveLength = (gameLength - gracePeriod) / waves;
+    }
 
-    public void SetWaves(int waves) { this.waves = waves; }
+    public void SetWaves(int waves) 
+    { 
+        this.waves = waves;
+        waveLength = (gameLength - gracePeriod) / waves;
+    }
 }

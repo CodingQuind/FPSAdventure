@@ -48,7 +48,7 @@ public class PlayerStats : MonoBehaviour
         var tempHealth = curHealth - damage;
         if (tempHealth <= 0) KillPlayer(damager);
         curHealth = tempHealth > maxHealth ? maxHealth : tempHealth;
-        if (!AI) { SceneManager.LoadScene("MainScene");  }
+        
     }
 
 
@@ -128,6 +128,7 @@ public class PlayerStats : MonoBehaviour
             killer.GetComponent<PlayerStats>().GiveXP(xpOnDeath);
             killer.GetComponent<PlayerStats>().GiveGold(goldOnDeath);
         }
+        if (!AI) { SceneManager.LoadScene("MainScene"); }
         Destroy(gameObject);
     }
 
